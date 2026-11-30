@@ -1,0 +1,2 @@
+# Actual dbt lab
+Run framework 36 first to create the synthetic source. Install a compatible dbt-snowflake version in a separate virtual environment. Copy the example profile to your private dbt profile directory and configure environment variables. Run `dbt debug`, `dbt build` and then append new source events and repeat `dbt build` to exercise incremental merge. The watermark assumes ordered source delivery; use a lookback/affected-key strategy for late source events.

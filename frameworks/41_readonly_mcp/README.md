@@ -1,0 +1,2 @@
+# Read-only MCP tools
+Run framework 41, then install the MCP Python SDK and Snowflake Connector in a separate environment. Configure a named connection for a dedicated role that can only use the lab database/warehouse and SELECT the two secure views. Run `python server.py` under an MCP stdio client. The server exposes only allowlisted aggregate and health queries with parameters and row limits. It never accepts arbitrary SQL, makes external changes, or runs model output. Do not use an administrative connection.

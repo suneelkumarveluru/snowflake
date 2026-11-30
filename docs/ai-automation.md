@@ -39,6 +39,11 @@ reviewing costs, available privileges, retry policy and human-review staffing. I
 add leases and backoff for production concurrency. Query-level errors roll back the worker transaction;
 row-level model failures increment the retry budget. Do not enable automatic action execution.
 
+Advanced frameworks 40, 41 and 48 extend the AI architecture with a Cortex Analyst client that returns
+SQL drafts (never executed), a local read-only MCP server with two fixed parameterized tools, and real
+optional Cortex embeddings. They operate only on approved synthetic lab data. See the
+[advanced integration runbook](advanced-integrations.md) for their distinct setup steps.
+
 For further reference: [AI_CLASSIFY](https://docs.snowflake.com/en/sql-reference/functions/ai_classify),
 [AI_COMPLETE](https://docs.snowflake.com/en/sql-reference/functions/ai_complete),
 [Cortex Search](https://docs.snowflake.com/en/sql-reference/sql/create-cortex-search),

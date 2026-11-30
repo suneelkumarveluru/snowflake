@@ -1,0 +1,10 @@
+-- Optional real Snowpipe setup. Run manually in F33_SNOWPIPE_INGESTION after replacing the approved integration and bucket placeholders.
+-- CREATE STAGE PIPE_LANDING URL='s3://<approved-bucket>/events/' STORAGE_INTEGRATION=<approved_integration> FILE_FORMAT=(TYPE=JSON);
+-- CREATE TABLE LIVE_EVENTS(EVENT_ID VARCHAR,AMOUNT NUMBER(12,2),SOURCE_FILE VARCHAR);
+-- CREATE PIPE EVENTS_PIPE AUTO_INGEST=FALSE AS COPY INTO LIVE_EVENTS(EVENT_ID,AMOUNT,SOURCE_FILE)
+--  FROM (SELECT $1:event_id::VARCHAR,$1:amount::NUMBER(12,2),METADATA$FILENAME FROM @PIPE_LANDING)
+--  FILE_FORMAT=(TYPE=JSON) ON_ERROR='SKIP_FILE';
+-- Submit staged filenames with submit_files.py; acceptance is not a completed load. Reconcile with COPY_HISTORY.
+-- SELECT * FROM TABLE(INFORMATION_SCHEMA.COPY_HISTORY(TABLE_NAME=>'LIVE_EVENTS',START_TIME=>DATEADD('hour',-24,CURRENT_TIMESTAMP())));
+-- SELECT SYSTEM$PIPE_STATUS('EVENTS_PIPE');
+-- Auto-ingest alternative: configure S3 notifications to the pipe's notification channel and set AUTO_INGEST=TRUE at creation.

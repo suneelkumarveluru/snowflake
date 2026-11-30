@@ -1,0 +1,13 @@
+snowflake_frameworks_dbt:
+  target: lab
+  outputs:
+    lab:
+      type: snowflake
+      account: "{{ env_var('DBT_ACCOUNT') }}"
+      user: "{{ env_var('DBT_USER') }}"
+      authenticator: externalbrowser
+      role: "{{ env_var('DBT_ROLE') }}"
+      database: SF_FRAMEWORKS
+      schema: F36_DBT_ELT
+      warehouse: SF_FRAMEWORKS_WH
+      threads: 2

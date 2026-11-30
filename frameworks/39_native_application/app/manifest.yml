@@ -1,0 +1,8 @@
+manifest_version: 1
+version:
+  name: V1
+  label: '1.0'
+  comment: 'Read-only synthetic KPI Native App'
+artifacts:
+  setup_script: setup.sql
+  readme: README.md

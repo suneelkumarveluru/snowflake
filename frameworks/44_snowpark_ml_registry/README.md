@@ -1,0 +1,2 @@
+# Model lifecycle
+Run framework 44 to create the synthetic train/holdout data. Install compatible `snowflake-ml-python`, Snowpark, pandas and scikit-learn packages. `python train_register.py --connection sandbox` trains and validates; add `--register --version V1` only if you intend to create a model version in the isolated registry. The model is evaluated on unseen rows and the MAE gate prevents registration of poor models. Registry inference is demonstrated; serving endpoints are not deployed. Use an unused version for each retraining.

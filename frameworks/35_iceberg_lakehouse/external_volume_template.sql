@@ -1,0 +1,4 @@
+-- Optional BYO storage pattern. Administrator configures approved external volume and trust first.
+-- CREATE ICEBERG TABLE EXTERNAL_ICEBERG_ORDERS(ORDER_ID STRING,ORDER_DATE DATE,AMOUNT DECIMAL(12,2))
+-- PARTITION BY (ORDER_DATE) CATALOG='SNOWFLAKE' EXTERNAL_VOLUME='<approved_external_volume>' BASE_LOCATION='portfolio/orders';
+-- DESCRIBE ICEBERG TABLE EXTERNAL_ICEBERG_ORDERS;

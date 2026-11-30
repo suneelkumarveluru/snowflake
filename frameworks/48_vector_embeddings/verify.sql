@@ -1,0 +1,3 @@
+SELECT 'two approved results' TEST,COUNT(*)=2 PASSED FROM TOP_K
+UNION ALL SELECT 'top ranked match',COUNT_IF(DOC_ID='D1' AND RANK_NUM=1)=1 FROM TOP_K
+UNION ALL SELECT 'restricted excluded',COUNT(*)=0 FROM TOP_K WHERE DOC_ID='D4';

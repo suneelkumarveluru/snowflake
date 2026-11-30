@@ -1,0 +1,2 @@
+# Airflow 3 integration
+Run framework 37 to create its procedures. Install Airflow 3 and compatible Snowflake/common-SQL providers using Airflow's constraints file. Configure `snowflake_lab` in Airflow's secret backend with the lab role and warehouse. Copy the DAG to the DAG folder, inspect it, then trigger it manually. The schedule is intentionally `None`; retries are safe because the isolated procedure bodies rebuild each layer transactionally. No Airflow connection or credentials are embedded.

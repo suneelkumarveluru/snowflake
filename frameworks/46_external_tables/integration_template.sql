@@ -1,0 +1,9 @@
+-- Run manually after approving the storage integration and replacing placeholders.
+-- CREATE STAGE LAKE_STAGE URL='s3://<approved-bucket>/events/' STORAGE_INTEGRATION=<approved_integration>;
+-- CREATE EXTERNAL TABLE LAKE_EVENTS(
+-- EVENT_ID VARCHAR AS (VALUE:id::VARCHAR),AMOUNT NUMBER(12,2) AS (VALUE:amount::NUMBER(12,2)),
+-- BATCH_DATE DATE AS (TO_DATE(SPLIT_PART(SPLIT_PART(METADATA$FILENAME,'batch_date=',2),'/',1))))
+-- PARTITION BY (BATCH_DATE) WITH LOCATION=@LAKE_STAGE AUTO_REFRESH=FALSE FILE_FORMAT=(TYPE=PARQUET);
+-- ALTER EXTERNAL TABLE LAKE_EVENTS REFRESH;
+-- SELECT BATCH_DATE,COUNT(*) FROM LAKE_EVENTS WHERE BATCH_DATE='2026-01-01' GROUP BY BATCH_DATE;
+-- For automatic refresh, configure cloud event notifications and suitable integration privileges.

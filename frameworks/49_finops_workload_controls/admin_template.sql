@@ -1,0 +1,6 @@
+-- Optional approved administrator operations only; use separate lab warehouses, not shared production warehouses.
+-- CREATE WAREHOUSE PORTFOLIO_ETL_WH WAREHOUSE_SIZE=XSMALL AUTO_SUSPEND=60 AUTO_RESUME=TRUE INITIALLY_SUSPENDED=TRUE;
+-- CREATE RESOURCE MONITOR PORTFOLIO_ETL_MONITOR WITH CREDIT_QUOTA=10 FREQUENCY=MONTHLY START_TIMESTAMP=IMMEDIATELY
+-- TRIGGERS ON 80 PERCENT DO NOTIFY ON 100 PERCENT DO SUSPEND;
+-- ALTER WAREHOUSE PORTFOLIO_ETL_WH SET RESOURCE_MONITOR=PORTFOLIO_ETL_MONITOR;
+-- Credit quotas are not strict instantaneous caps; resource monitors do not control all serverless/Cortex charges.

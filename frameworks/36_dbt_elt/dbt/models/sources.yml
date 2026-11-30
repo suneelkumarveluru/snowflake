@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: orders_lab
+    database: SF_FRAMEWORKS
+    schema: F36_DBT_ELT
+    tables:
+      - name: RAW_ORDERS
+        columns:
+          - name: ORDER_ID
+            data_tests: [not_null]
+models:
+  - name: fact_orders
+    columns:
+      - name: ORDER_ID
+        data_tests: [unique, not_null]
+      - name: STATUS
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['PAID', 'CANCELLED']

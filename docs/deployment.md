@@ -13,6 +13,8 @@ No enterprise or production account should be used without a change plan. The ru
 3. For framework 15, grant dynamic table privileges. Framework 17 requires Snowpark Python package
    availability and organization terms. Frameworks 22/23 require Enterprise Edition or higher and
    appropriate policy creation/application grants. Execute them explicitly with `--include-advanced`.
+   Framework 35 requires Snowflake-managed Iceberg availability, and 47 requires CREATE ALERT. The
+   additional cloud and account-level integration assets are manual steps, documented in [advanced integrations](advanced-integrations.md).
 4. Task creation requires CREATE TASK; enabling schedule execution requires additional account/task grants.
    The demo tasks are intentionally left suspended and tested by manually invoking their procedures.
 5. AI examples require Cortex privileges, region/model availability and explicit `--live-ai`.

@@ -1,6 +1,6 @@
 # Snowflake Engineering Frameworks
 
-A reusable collection of **32 distinct Snowflake frameworks** covering data ingestion, CDC,
+A reusable collection of **50 distinct Snowflake frameworks** covering data ingestion, CDC,
 incremental processing, dimensional modeling, governance, operations, Snowpark and Cortex AI automation.
 Each framework has actual implementation SQL, synthetic data and deterministic verification queries.
 The original `DataValidation.sql` and `sql/data_quality_checks.sql` are preserved.
@@ -57,6 +57,24 @@ flowchart TD
 | 30 | [AI summarization](frameworks/30_governed_ai_summarization) | Bounded AI_COMPLETE, policy and content-hash approval |
 | 31 | [Cortex Search RAG](frameworks/31_cortex_search_rag) | Approved knowledge index, citations and reviewed answer |
 | 32 | [AI automation queue](frameworks/32_ai_automation_queue) | Scheduled Cortex worker, bounded batch, retry budget and human review |
+| 33 | [Snowpipe ingestion](frameworks/33_snowpipe_ingestion) | File reconciliation, real REST submission, optional external pipe |
+| 34 | [Snowpipe Streaming](frameworks/34_snowpipe_streaming) | High-performance SDK, named channels and committed source offsets |
+| 35 | [Iceberg lakehouse](frameworks/35_iceberg_lakehouse) | Snowflake-managed Iceberg, MERGE and partitions |
+| 36 | [dbt ELT](frameworks/36_dbt_elt) | Actual dbt project, incremental model, data and reconciliation tests |
+| 37 | [Airflow DAG](frameworks/37_airflow_orchestration) | Transactional warehouse layers, retries and SQL quality checks |
+| 38 | [Disaster recovery](frameworks/38_disaster_recovery) | RPO drill, zero-copy recovery, cross-region failover template |
+| 39 | [Native Application](frameworks/39_native_application) | Native App manifest, versioned setup and application roles |
+| 40 | [Cortex Analyst](frameworks/40_cortex_analyst) | Semantic view, verified question, REST client with SQL drafts |
+| 41 | [Read-only MCP](frameworks/41_readonly_mcp) | Local MCP server and agent workflow with fixed parameterized tools |
+| 42 | [Metadata ELT](frameworks/42_metadata_elt) | Registry-driven multi-entity dispatch and atomic MERGE audit |
+| 43 | [Automated lineage](frameworks/43_automated_lineage) | Recursive impact analysis and optional ACCESS_HISTORY extraction |
+| 44 | [Snowpark ML registry](frameworks/44_snowpark_ml_registry) | Holdout evaluation, model version registration and inference |
+| 45 | [Data mesh contracts](frameworks/45_data_mesh_contracts) | Product ownership, SLA, quality and certification |
+| 46 | [External tables](frameworks/46_external_tables) | S3 partitions, metadata registration and external table template |
+| 47 | [Anomaly alerts](frameworks/47_anomaly_alerts) | Statistical baseline, Snowflake ALERT and review queue |
+| 48 | [Vectors and embeddings](frameworks/48_vector_embeddings) | Native cosine similarity, optional Cortex AI_EMBED |
+| 49 | [FinOps workload controls](frameworks/49_finops_workload_controls) | Priority/budget admission and resource monitor template |
+| 50 | [Versioned CI/CD](frameworks/50_versioned_cicd_migrations) | Checksum-guarded migration runner and release audit |
 
 ## Quick start
 
@@ -86,7 +104,7 @@ already provisioned them. `--all` skips edition/feature-specific examples by def
 To explicitly run paid Cortex examples after reviewing model availability and access:
 
 ```bash
-python tools/run_framework.py --framework 29 30 31 32 --connection sandbox \
+python tools/run_framework.py --framework 29 30 31 32 48 --connection sandbox \
     --execute --confirm-lab-reset --live-ai
 ```
 
@@ -94,6 +112,11 @@ Without `--live-ai`, the AI modules use deterministic fixtures so CI and verific
 The reviewed `live.sql` scripts invoke real Snowflake AI functions / search only on approved demo data;
 they enforce bounded input, source restrictions and human review. No generated text executes SQL or
 changes permissions. See [AI automation](docs/ai-automation.md) and [deployment guidance](docs/deployment.md).
+
+Frameworks 33–50 also include service-specific integration assets (SDK clients, a dbt project, Airflow
+DAG, Native App files, a read-only MCP server, a model registry client and migration runner). These are
+not automatically provisioned by the common lab runner; see [advanced integrations](docs/advanced-integrations.md)
+for prerequisites and commands. Fixture-based verification is labeled separately from live service testing.
 
 ## Project standards
 
@@ -110,4 +133,5 @@ changes permissions. See [AI automation](docs/ai-automation.md) and [deployment 
 - [Deployment, privileges and cleanup](docs/deployment.md)
 - [Architecture patterns and production limitations](docs/architecture.md)
 - [AI automation and governance](docs/ai-automation.md)
+- [Advanced integration runbook](docs/advanced-integrations.md)
 - [Original data validation SQL](DataValidation.sql)

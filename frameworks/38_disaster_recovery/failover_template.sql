@@ -1,0 +1,10 @@
+-- Business Critical or higher; two approved accounts in one organization. Review region, data residency and cost.
+-- SOURCE account:
+-- CREATE FAILOVER GROUP PORTFOLIO_DR OBJECT_TYPES=DATABASES ALLOWED_DATABASES=SF_FRAMEWORKS
+-- ALLOWED_ACCOUNTS=<org>.<approved_target_account> REPLICATION_SCHEDULE='60 MINUTE';
+-- TARGET account:
+-- CREATE FAILOVER GROUP PORTFOLIO_DR AS REPLICA OF <org>.<source_account>.PORTFOLIO_DR;
+-- ALTER FAILOVER GROUP PORTFOLIO_DR REFRESH;
+-- SHOW FAILOVER GROUPS;
+-- Promotion is a coordinated disaster-recovery decision, never an automated demo action:
+-- ALTER FAILOVER GROUP PORTFOLIO_DR PRIMARY;

@@ -10,7 +10,7 @@ class CatalogTests(unittest.TestCase):
     def setUp(self): self.catalog = load_catalog()
 
     def test_framework_count_and_unique_schemas(self):
-        self.assertGreaterEqual(len(self.catalog), 25)
+        self.assertGreaterEqual(len(self.catalog), 50)
         self.assertEqual(len({schema(r) for r in self.catalog}), len(self.catalog))
 
     def test_every_framework_has_tests_and_implementation(self):

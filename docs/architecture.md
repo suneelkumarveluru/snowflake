@@ -12,6 +12,9 @@
 | Operate | 19–21 | Time Travel clones, safe archival and chargeback; add alerts with approved destinations |
 | Govern | 22–25 | Masking, role mappings, secure data products and entitlement drift review |
 | AI | 29–32 | Restricted inputs, durable workflow queue and human approval; materialize output before consumption |
+| Advanced ingestion | 33–35, 46 | Asynchronous file pipe, named streaming channels and lakehouse/external table interoperability |
+| Ecosystem integration | 36–40, 44 | dbt, Airflow, replication, Native Apps, semantic view and model registry |
+| Architecture governance | 41–43, 45, 47–50 | Bounded MCP, registry dispatch, lineage, data mesh, alerts, vector search, FinOps and CI/CD |
 
 ## Correctness and constraints
 
