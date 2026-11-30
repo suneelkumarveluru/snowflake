@@ -11,7 +11,7 @@
 | Orchestrate | 16, 26 | Explicit DAG dependencies, retry state and quality gate; enable schedules only after SLA review |
 | Operate | 19–21 | Time Travel clones, safe archival and chargeback; add alerts with approved destinations |
 | Govern | 22–25 | Masking, role mappings, secure data products and entitlement drift review |
-| AI | 29–31 | Restricted inputs and human approval; materialize output before consumption |
+| AI | 29–32 | Restricted inputs, durable workflow queue and human approval; materialize output before consumption |
 
 ## Correctness and constraints
 

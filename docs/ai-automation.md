@@ -1,6 +1,6 @@
 # Snowflake Cortex AI automation
 
-Frameworks 29–31 include both deterministic fixture-mode verification and actual optional live Cortex
+Frameworks 29–32 include both deterministic fixture-mode verification and actual optional live Cortex
 SQL. Fixture mode does not require an AI-enabled account. Live mode is deliberately opt-in and billable.
 
 ## AI workflow
@@ -20,6 +20,7 @@ flowchart TD
 | 29 | `AI_CLASSIFY` | Approved descriptions only; model labels mapped to known teams; reviewer approves routing |
 | 30 | `AI_COMPLETE` | Approved text, maximum input length, row/output limit, prompt version and content-hash approval |
 | 31 | Cortex Search + `AI_COMPLETE` | Approved knowledge only, retrieval with source IDs, grounded prompt and pending review |
+| 32 | Scheduled `AI_CLASSIFY` worker task | Persistent work queue, per-job retry budget, bounded batch, audit and pending review |
 
 ## Run and govern
 
@@ -33,6 +34,10 @@ not executed as SQL or instructions. Human approval is required before routing o
 draft; never grant the AI a role that can change permissions or perform automated production DML.
 Approval should be enforced with separate roles in a production implementation. Test inaccurate labels,
 insufficient retrieval, malformed output, prompt injection resistance and privacy before deployment.
+Framework 32 includes a scheduled task (`AI_QUEUE_TASK`) that is created suspended. Activate it only after
+reviewing costs, available privileges, retry policy and human-review staffing. It is a single-worker lab;
+add leases and backoff for production concurrency. Query-level errors roll back the worker transaction;
+row-level model failures increment the retry budget. Do not enable automatic action execution.
 
 For further reference: [AI_CLASSIFY](https://docs.snowflake.com/en/sql-reference/functions/ai_classify),
 [AI_COMPLETE](https://docs.snowflake.com/en/sql-reference/functions/ai_complete),

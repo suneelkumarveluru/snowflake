@@ -1,6 +1,6 @@
 # Snowflake Engineering Frameworks
 
-A reusable collection of **31 distinct Snowflake frameworks** covering data ingestion, CDC,
+A reusable collection of **32 distinct Snowflake frameworks** covering data ingestion, CDC,
 incremental processing, dimensional modeling, governance, operations, Snowpark and Cortex AI automation.
 Each framework has actual implementation SQL, synthetic data and deterministic verification queries.
 The original `DataValidation.sql` and `sql/data_quality_checks.sql` are preserved.
@@ -56,6 +56,7 @@ flowchart TD
 | 29 | [AI incident triage](frameworks/29_cortex_incident_triage) | Cortex AI_CLASSIFY and human review routing |
 | 30 | [AI summarization](frameworks/30_governed_ai_summarization) | Bounded AI_COMPLETE, policy and content-hash approval |
 | 31 | [Cortex Search RAG](frameworks/31_cortex_search_rag) | Approved knowledge index, citations and reviewed answer |
+| 32 | [AI automation queue](frameworks/32_ai_automation_queue) | Scheduled Cortex worker, bounded batch, retry budget and human review |
 
 ## Quick start
 
@@ -85,7 +86,7 @@ already provisioned them. `--all` skips edition/feature-specific examples by def
 To explicitly run paid Cortex examples after reviewing model availability and access:
 
 ```bash
-python tools/run_framework.py --framework 29 30 31 --connection sandbox \
+python tools/run_framework.py --framework 29 30 31 32 --connection sandbox \
     --execute --confirm-lab-reset --live-ai
 ```
 

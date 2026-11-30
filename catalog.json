@@ -29,5 +29,6 @@
   {"id":"28","slug":"semantic_metrics","title":"Governed semantic metrics layer","category":"Modeling"},
   {"id":"29","slug":"cortex_incident_triage","title":"AI incident classification and routing","category":"AI Automation","live_ai":true},
   {"id":"30","slug":"governed_ai_summarization","title":"Governed AI document summarization","category":"AI Automation","live_ai":true},
-  {"id":"31","slug":"cortex_search_rag","title":"Cortex Search and grounded RAG","category":"AI Automation","live_ai":true}
+  {"id":"31","slug":"cortex_search_rag","title":"Cortex Search and grounded RAG","category":"AI Automation","live_ai":true},
+  {"id":"32","slug":"ai_automation_queue","title":"Scheduled Cortex AI queue and retry automation","category":"AI Automation","live_ai":true}
 ]
