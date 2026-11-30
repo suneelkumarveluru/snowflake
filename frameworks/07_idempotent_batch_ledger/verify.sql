@@ -1,0 +1,2 @@
+SELECT 'globally unique events' TEST,COUNT(*)=3 AND SUM(AMOUNT)=60 PASSED FROM FACT_EVENTS
+UNION ALL SELECT 'two committed batches',COUNT(*)=2 FROM BATCH_LEDGER;

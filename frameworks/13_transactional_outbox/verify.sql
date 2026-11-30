@@ -1,0 +1,3 @@
+SELECT 'one event per order' TEST,COUNT(*)=2 PASSED FROM OUTBOX
+UNION ALL SELECT 'idempotent consumer',COUNT(*)=2 FROM CONSUMER_INBOX
+UNION ALL SELECT 'delivery checkpoint',COUNT(*)=2 FROM DELIVERY_LOG;
